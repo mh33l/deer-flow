@@ -388,7 +388,7 @@ def _make_lead_agent(config: RunnableConfig, *, app_config: AppConfig):
                 app_config=resolved_app_config,
             ),
             state_schema=ThreadState,
-        )
+        ).with_config({"recursion_limit": 10_000})
 
     # Default lead agent (unchanged behavior)
     return create_agent(
@@ -408,4 +408,4 @@ def _make_lead_agent(config: RunnableConfig, *, app_config: AppConfig):
             app_config=resolved_app_config,
         ),
         state_schema=ThreadState,
-    )
+    ).with_config({"recursion_limit": 10_000})
